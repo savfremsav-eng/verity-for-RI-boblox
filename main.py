@@ -197,7 +197,9 @@ def parse_history(raw):
 
 
 # ---------- Discord client ----------
-client = discord.Client(intents=discord.Intents.default())
+intents = discord.Intents.default()
+intents.message_content = True
+client = discord.Client(intents=intents)
 
 
 @client.event
@@ -209,6 +211,7 @@ async def on_ready():
 async def on_message(message):
     if message.author.bot:
         return
+    print(f"DEBUG: got msg: '{message.content}'")
     if not message.content.startswith(BOT_PREFIX):
         return
 
