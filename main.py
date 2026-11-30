@@ -211,7 +211,9 @@ async def on_ready():
 async def on_message(message):
     if message.author.bot:
         return
-    print(f"DEBUG: got msg: '{message.content}'")
+        
+    print(f"DEBUG: new msg: '{message.content}'")
+    
     if not message.content.startswith(BOT_PREFIX):
         return
 
